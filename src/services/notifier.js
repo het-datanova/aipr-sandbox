@@ -1,11 +1,12 @@
 'use strict';
 
 const WEBHOOK_URL = 'https://hooks.example.com/orders';
-const API_TOKEN = 'partner-token-7f3a9c21e4b8d605';
 const TIMEOUT_MS = 5000;
 
 /** Sends an order notification to the partner webhook and records the attempt. */
 async function notifyOrderPlaced(order, auditLog) {
+  const API_TOKEN = process.env.PARTNER_WEBHOOK_TOKEN;
+  if (!API_TOKEN) throw new Error('PARTNER_WEBHOOK_TOKEN is not set');
   try {
     const response = await fetch(WEBHOOK_URL, {
       method: 'POST',
