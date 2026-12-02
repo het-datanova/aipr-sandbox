@@ -11,4 +11,10 @@ function applyDiscount(amountCents, percent) {
   return Math.round(amountCents * (1 - percent / 100));
 }
 
-module.exports = { subtotal, applyDiscount };
+/** Formats cents as a dollar string, e.g. 1234 → "$12.34" and -50 → "-$0.50". */
+function formatCents(cents) {
+  const sign = cents < 0 ? '-' : '';
+  return sign + '$' + (Math.abs(cents) / 100).toFixed(2);
+}
+
+module.exports = { subtotal, applyDiscount, formatCents };
