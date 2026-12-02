@@ -1,13 +1,20 @@
 'use strict';
-// Minimal lint: no console.log in src/.
+// Minimal lint: no console.log anywhere under src/ (recurses into sub-folders).
 const fs = require('node:fs');
 const path = require('node:path');
-const dir = path.join(__dirname, '..', 'src');
+
+function files(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    return entry.isDirectory() ? files(full) : [full];
+  });
+}
+
+const root = path.join(__dirname, '..', 'src');
 let failed = false;
-for (const file of fs.readdirSync(dir)) {
-  const text = fs.readFileSync(path.join(dir, file), 'utf8');
-  if (text.includes('console.log')) {
-    process.stderr.write(`src/${file}: console.log is not allowed\n`);
+for (const file of files(root)) {
+  if (fs.readFileSync(file, 'utf8').includes('console.log')) {
+    process.stderr.write(`${path.relative(root, file)}: console.log is not allowed\n`);
     failed = true;
   }
 }
