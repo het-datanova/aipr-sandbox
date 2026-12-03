@@ -3,6 +3,36 @@ info:
   title: Users API
   version: 1.0.0
 paths:
+  /auth/login:
+    post:
+      summary: Sign in with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Signed in
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                  expiresIn:
+                    type: integer
+                    description: Seconds until the token expires
+        '401':
+          description: Wrong credentials
   /users/{id}:
     get:
       summary: Get one user
@@ -28,7 +58,7 @@ components:
       properties:
         id:
           type: string
-        name:
+        displayName:
           type: string
         email:
           type: string
