@@ -32,3 +32,6 @@ components:
           type: string
         email:
           type: string
+        avatarUrl:
+          type: string
+          nullable: true
